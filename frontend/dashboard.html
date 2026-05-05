@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LibrarIS — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:       #0d0d0f;
+  --surface:  #111115;
+  --card:     #16161c;
+  --card2:    #1a1a22;
+  --gold:     #d4a843;
+  --gold2:    #f0c96b;
+  --goldbg:   rgba(212,168,67,.1);
+  --cream:    #f0ebe0;
+  --muted:    rgba(240,235,224,.38);
+  --muted2:   rgba(240,235,224,.18);
+  --border:   rgba(212,168,67,.13);
+  --border2:  rgba(240,235,224,.07);
+  --green:    #4caf82;
+  --greenbg:  rgba(76,175,130,.12);
+  --red:      #cf6679;
+  --redbg:    rgba(207,102,121,.12);
+  --amber:    #e09a3a;
+  --amberbg:  rgba(224,154,58,.12);
+  --blue:     #5b9bd5;
+  --bluebg:   rgba(91,155,213,.12);
+  --sidebar:  220px;
+  --topbar:   64px;
+  --radius:   12px;
+}
+
+html,body{height:100%;overflow:hidden}
+
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);
+  color:var(--cream);
+  display:flex;
+}
+
+/* ══════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════ */
+.sidebar{
+  width:var(--sidebar);
+  min-width:var(--sidebar);
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  overflow:hidden;
+  position:relative;
+  z-index:20;
+}
+.sidebar::after{
+  content:'';
+  position:absolute;top:0;right:0;
+  width:1px;height:100%;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  opacity:.2;
+}
+
+.sb-logo{
+  display:flex;align-items:center;gap:11px;
+  padding:22px 22px 20px;
+  border-bottom:1px solid var(--border);
+}
+.sb-logo-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:9px;
+  display:grid;place-items:center;
+  flex-shrink:0;
+  box-shadow:0 4px 14px rgba(212,168,67,.28);
+}
+.sb-logo-icon svg{width:20px;height:20px}
+.sb-logo-text h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:700;
+  color:var(--cream);
+  letter-spacing:-.3px;
+  line-height:1;
+}
+.sb-logo-text p{
+  font-size:.65rem;color:var(--muted);
+  font-weight:300;letter-spacing:.8px;
+  text-transform:uppercase;margin-top:2px;
+}
+
+nav{flex:1;padding:16px 10px;overflow-y:auto}
+.nav-group{margin-bottom:4px}
+.nav-label{
+  font-size:.6rem;font-weight:600;
+  letter-spacing:1.6px;text-transform:uppercase;
+  color:rgba(212,168,67,.4);
+  padding:12px 12px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:11px;
+  padding:10px 12px;border-radius:9px;
+  cursor:pointer;color:var(--muted);
+  font-size:.84rem;font-weight:400;
+  transition:all .18s;margin-bottom:1px;
+  position:relative;user-select:none;
+}
+.nav-item:hover{background:rgba(212,168,67,.07);color:var(--cream)}
+.nav-item.active{
+  background:var(--goldbg);
+  color:var(--gold);font-weight:500;
+}
+.nav-item.active::before{
+  content:'';
+  position:absolute;left:0;top:20%;bottom:20%;
+  width:3px;border-radius:0 3px 3px 0;
+  background:var(--gold);
+}
+.nav-item svg{width:16px;height:16px;flex-shrink:0}
+.nav-badge{
+  margin-left:auto;
+  background:var(--redbg);
+  color:var(--red);
+  font-size:.62rem;font-weight:600;
+  padding:2px 7px;border-radius:99px;
+  border:1px solid rgba(207,102,121,.25);
+  display:none;
+}
+.nav-badge.show{display:block}
+
+.sb-footer{
+  padding:16px 16px 20px;
+  border-top:1px solid var(--border);
+}
+.sb-user{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:9px;
+  background:var(--card2);
+  margin-bottom:10px;
+}
+.sb-avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:grid;place-items:center;
+  font-size:.75rem;font-weight:700;
+  color:#0d0d0f;flex-shrink:0;
+}
+.sb-user-info small{display:block;font-size:.62rem;color:var(--muted);font-weight:300}
+.sb-user-info strong{display:block;font-size:.82rem;color:var(--cream);line-height:1.2;margin-top:1px}
+.btn-logout{
+  width:100%;padding:9px;
+  background:rgba(207,102,121,.08);
+  border:1px solid rgba(207,102,121,.2);
+  border-radius:8px;cursor:pointer;
+  color:rgba(207,102,121,.7);
+  font-family:'Outfit',sans-serif;
+  font-size:.78rem;font-weight:500;
+  display:flex;align-items:center;
+  justify-content:center;gap:7px;
+  transition:all .18s;
+}
+.btn-logout:hover{background:rgba(207,102,121,.15);color:var(--red)}
+.btn-logout svg{width:14px;height:14px}
+
+/* ══════════════════════════════════════
+   MAIN AREA
+══════════════════════════════════════ */
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  overflow:hidden;
+}
+
+.topbar{
+  height:var(--topbar);
+  min-height:var(--topbar);
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  padding:0 32px;
+  gap:16px;
+  position:sticky;top:0;z-index:10;
+}
+.topbar-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:700;
+  color:var(--cream);
+}
+.topbar-sub{color:var(--muted);font-size:.78rem;font-weight:300;margin-left:2px}
+.topbar-spacer{flex:1}
+.topbar-clock{
+  font-size:.78rem;color:var(--muted);
+  font-weight:300;letter-spacing:.5px;
+}
+
+.content{
+  flex:1;
+  overflow-y:auto;
+  padding:28px 32px;
+  scroll-behavior:smooth;
+}
+.content::-webkit-scrollbar{width:5px}
+.content::-webkit-scrollbar-track{background:transparent}
+.content::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+
+/* ── Page sections ── */
+.page{display:none}
+.page.active{display:block;animation:pageIn .3s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ══════════════════════════════════════
+   DASHBOARD STATS CARDS
+══════════════════════════════════════ */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:14px;
+  margin-bottom:28px;
+}
+.stat-card{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:var(--radius);
+  padding:20px 18px;
+  position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+  animation:cardIn .5s ease both;
+}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stat-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:2px;
+  background:var(--card-accent,var(--gold));
+  opacity:.5;
+}
+.stat-card[data-accent=green]{--card-accent:var(--green)}
+.stat-card[data-accent=red]{--card-accent:var(--red)}
+.stat-card[data-accent=blue]{--card-accent:var(--blue)}
+.stat-card[data-accent=amber]{--card-accent:var(--amber)}
+
+.stat-icon{
+  width:34px;height:34px;border-radius:8px;
+  display:grid;place-items:center;
+  margin-bottom:14px;
+}
+.stat-icon svg{width:18px;height:18px}
+.stat-icon.gold{background:var(--goldbg);color:var(--gold)}
+.stat-icon.green{background:var(--greenbg);color:var(--green)}
+.stat-icon.red{background:var(--redbg);color:var(--red)}
+.stat-icon.blue{background:var(--bluebg);color:var(--blue)}
+.stat-icon.amber{background:var(--amberbg);color:var(--amber)}
+
+.stat-label{font-size:.68rem;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.stat-value{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:700;color:var(--cream);line-height:1}
+
+/* ══════════════════════════════════════
+   TOOLBAR
+══════════════════════════════════════ */
+.section-head{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;flex-wrap:wrap;gap:12px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:700;color:var(--cream);
+}
+.section-subtitle{font-size:.78rem;color:var(--muted);margin-top:2px}
+
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}
+.search-input{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:9px;
+  padding:9px 14px 9px 38px;
+  color:var(--cream);
+  font-family:'Outfit',sans-serif;font-size:.84rem;
+  outline:none;width:220px;
+  transition:border-color .2s,width .3s;
+  position:relative;
+}
+.search-wrap{position:relative}
+.search-wrap svg{
+  position:absolute;left:12px;top:50%;
+  transform:translateY(-50%);
+  width:15px;height:15px;
+  color:var(--muted);pointer-events:none;
+}
+.search-input:focus{border-color:var(--gold);width:260px}
+.search-input::placeholder{color:var(--muted2)}
+
+select.filter-select{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:9px;
+  padding:9px 14px;
+  color:var(--cream);
+  font-family:'Outfit',sans-serif;font-size:.84rem;
+  outline:none;cursor:pointer;
+  transition:border-color .2s;
+}
+select.filter-select:focus{border-color:var(--gold)}
+select.filter-select option{background:var(--card)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 18px;border-radius:9px;
+  font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:500;
+  border:none;cursor:pointer;transition:all .18s;
+  letter-spacing:.3px;white-space:nowrap;
+}
+.btn svg{width:14px;height:14px}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#0d0d0f;
+  box-shadow:0 4px 16px rgba(212,168,67,.2);
+}
+.btn-primary:hover{
+  box-shadow:0 6px 22px rgba(212,168,67,.35);
+  transform:translateY(-1px);
+}
+.btn-ghost{background:var(--card);border:1px solid var(--border2);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-danger{background:var(--redbg);border:1px solid rgba(207,102,121,.2);color:var(--red)}
+.btn-danger:hover{background:rgba(207,102,121,.2)}
+.btn-success{background:var(--greenbg);border:1px solid rgba(76,175,130,.2);color:var(--green)}
+.btn-success:hover{background:rgba(76,175,130,.22)}
+.btn-warn{background:var(--amberbg);border:1px solid rgba(224,154,58,.2);color:var(--amber)}
+.btn-warn:hover{background:rgba(224,154,58,.22)}
+.btn-sm{padding:6px 12px;font-size:.77rem;border-radius:7px}
+.btn-sm svg{width:13px;height:13px}
+
+/* ══════════════════════════════════════
+   TABLE
+══════════════════════════════════════ */
+.table-card{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead{background:rgba(212,168,67,.05)}
+thead th{
+  padding:12px 16px;
+  text-align:left;
+  font-size:.66rem;font-weight:600;
+  letter-spacing:1.2px;text-transform:uppercase;
+  color:rgba(212,168,67,.6);
+  border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+tbody tr{
+  border-bottom:1px solid var(--border2);
+  transition:background .15s;
+}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(212,168,67,.03)}
+td{
+  padding:12px 16px;
+  font-size:.84rem;color:var(--cream);
+  vertical-align:middle;
+}
+td.muted{color:var(--muted)}
+
+.empty-state{
+  padding:56px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.88rem;
+}
+.empty-state svg{
+  width:40px;height:40px;
+  color:var(--muted2);
+  margin:0 auto 12px;display:block;
+}
+
+/* Badges */
+.badge{
+  display:inline-flex;align-items:center;
+  gap:5px;padding:3px 9px;
+  border-radius:99px;font-size:.7rem;font-weight:600;
+  letter-spacing:.4px;white-space:nowrap;
+}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%}
+.badge-avail  {background:var(--greenbg);color:var(--green);border:1px solid rgba(76,175,130,.2)}
+.badge-avail::before{background:var(--green)}
+.badge-unavail{background:var(--redbg);color:var(--red);border:1px solid rgba(207,102,121,.2)}
+.badge-unavail::before{background:var(--red)}
+.badge-borrowed{background:var(--amberbg);color:var(--amber);border:1px solid rgba(224,154,58,.2)}
+.badge-borrowed::before{background:var(--amber)}
+.badge-returned{background:var(--greenbg);color:var(--green);border:1px solid rgba(76,175,130,.2)}
+.badge-returned::before{background:var(--green)}
+.badge-overdue{background:var(--redbg);color:var(--red);border:1px solid rgba(207,102,121,.2)}
+.badge-overdue::before{background:var(--red)}
+.badge-student{background:var(--bluebg);color:var(--blue);border:1px solid rgba(91,155,213,.2)}
+.badge-student::before{background:var(--blue)}
+.badge-faculty{background:var(--goldbg);color:var(--gold);border:1px solid rgba(212,168,67,.2)}
+.badge-faculty::before{background:var(--gold)}
+.badge-active{background:var(--greenbg);color:var(--green);border:1px solid rgba(76,175,130,.2)}
+.badge-active::before{background:var(--green)}
+.badge-inactive,.badge-suspended{background:rgba(100,100,100,.12);color:#888;border:1px solid rgba(100,100,100,.15)}
+.badge-inactive::before,.badge-suspended::before{background:#888}
+
+.actions-cell{display:flex;gap:6px;flex-wrap:nowrap}
+
+/* ══════════════════════════════════════
+   MODAL
+══════════════════════════════════════ */
+.modal-backdrop{
+  position:fixed;inset:0;
+  background:rgba(5,5,8,.75);
+  backdrop-filter:blur(6px);
+  z-index:100;
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal-backdrop.open{display:flex}
+
+.modal{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  width:min(520px,96vw);
+  max-height:90vh;
+  overflow-y:auto;
+  box-shadow:0 40px 100px rgba(0,0,0,.7);
+  animation:modalIn .3s cubic-bezier(.22,1,.36,1);
+}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+@keyframes modalIn{
+  from{opacity:0;transform:scale(.95) translateY(20px)}
+  to  {opacity:1;transform:none}
+}
+
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 28px 0;
+  margin-bottom:24px;
+}
+.modal-header h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:700;color:var(--gold);
+}
+.modal-close{
+  background:none;border:none;
+  color:var(--muted);cursor:pointer;
+  font-size:1.4rem;line-height:1;
+  padding:4px 8px;border-radius:6px;
+  transition:all .15s;
+}
+.modal-close:hover{background:var(--card2);color:var(--cream)}
+
+.modal-body{padding:0 28px 28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.form-group{margin-bottom:16px}
+.form-label{
+  display:block;
+  font-size:.68rem;font-weight:600;
+  letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+}
+.form-control{
+  width:100%;
+  padding:11px 14px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(212,168,67,.16);
+  border-radius:9px;
+  color:var(--cream);
+  font-family:'Outfit',sans-serif;font-size:.88rem;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.form-control:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(212,168,67,.1);
+}
+.form-control::placeholder{color:var(--muted2)}
+select.form-control option{background:var(--card)}
+textarea.form-control{resize:vertical;min-height:80px}
+
+.form-hint{font-size:.72rem;color:var(--muted);margin-top:5px}
+.form-divider{
+  height:1px;background:var(--border2);
+  margin:20px 0;
+}
+
+.form-actions{
+  display:flex;gap:10px;justify-content:flex-end;
+  padding-top:8px;
+}
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+#toast{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:13px 18px;
+  display:flex;align-items:center;gap:11px;
+  font-size:.84rem;
+  box-shadow:0 16px 48px rgba(0,0,0,.5);
+  transform:translateY(70px) scale(.95);opacity:0;
+  transition:all .35s cubic-bezier(.22,1,.36,1);
+  max-width:320px;
+  pointer-events:none;
+}
+#toast.show{transform:none;opacity:1;pointer-events:auto}
+#toast.success{border-color:rgba(76,175,130,.35)}
+#toast.error  {border-color:rgba(207,102,121,.35)}
+#toast.info   {border-color:rgba(212,168,67,.35)}
+.toast-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+#toast.success .toast-dot{background:var(--green)}
+#toast.error   .toast-dot{background:var(--red)}
+#toast.info    .toast-dot{background:var(--gold)}
+
+/* ══════════════════════════════════════
+   CONFIRM DIALOG
+══════════════════════════════════════ */
+.confirm-box{
+  background:var(--card2);
+  border:1px solid rgba(207,102,121,.3);
+  border-radius:14px;
+  padding:28px;
+  width:min(360px,92vw);
+  text-align:center;
+  animation:modalIn .25s ease;
+}
+.confirm-box h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;color:var(--red);
+  margin-bottom:10px;
+}
+.confirm-box p{font-size:.84rem;color:var(--muted);margin-bottom:22px;line-height:1.6}
+.confirm-actions{display:flex;gap:10px;justify-content:center}
+
+/* ══════════════════════════════════════
+   RECENT ACTIVITY (dashboard)
+══════════════════════════════════════ */
+.dash-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:4px;
+}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
+
+.dash-panel{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.dash-panel-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px;
+  border-bottom:1px solid var(--border2);
+}
+.dash-panel-title{
+  font-size:.82rem;font-weight:600;
+  color:var(--cream);letter-spacing:.3px;
+}
+.dash-panel-body{max-height:260px;overflow-y:auto}
+.dash-panel-body::-webkit-scrollbar{width:4px}
+.dash-panel-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+
+.activity-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 18px;
+  border-bottom:1px solid var(--border2);
+  transition:background .15s;
+}
+.activity-item:last-child{border-bottom:none}
+.activity-item:hover{background:rgba(212,168,67,.03)}
+.activity-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+}
+.activity-text{flex:1;font-size:.8rem;color:var(--cream);line-height:1.4}
+.activity-text small{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
+.activity-time{font-size:.72rem;color:var(--muted);white-space:nowrap}
+
+/* Responsive sidebar collapse */
+@media(max-width:768px){
+  :root{--sidebar:0px}
+  .sidebar{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0d0d0f" stroke-width="2.2" stroke-linecap="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+    </div>
+    <div class="sb-logo-text">
+      <h2>LibrarIS</h2>
+      <p>Management System</p>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-group">
+      <div class="nav-label">Overview</div>
+      <div class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Library</div>
+      <div class="nav-item" data-page="books" onclick="switchPage('books',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Books
+      </div>
+      <div class="nav-item" data-page="members" onclick="switchPage('members',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Members
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Transactions</div>
+      <div class="nav-item" data-page="borrows" onclick="switchPage('borrows',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14l-4-4 4-4"/><path d="M5 10h11a4 4 0 0 1 0 8h-1"/></svg>
+        Borrow Records
+      </div>
+      <div class="nav-item" data-page="overdue" onclick="switchPage('overdue',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Overdue
+        <span class="nav-badge" id="overdueBadge">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-avatar" id="sbAvatar">A</div>
+      <div class="sb-user-info">
+        <small>Logged in as</small>
+        <strong id="sbUsername">Admin</strong>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="logout()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════════
+     MAIN
+════════════════════════════════════ -->
+<div class="main">
+  <header class="topbar">
+    <div>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-sub" id="topbarSub">Welcome back</div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-clock" id="topbarClock"></div>
+  </header>
+
+  <div class="content">
+
+    <!-- ── DASHBOARD PAGE ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><div class="stat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="stat-label">Total Books</div><div class="stat-value" id="s-total-books">—</div></div>
+        <div class="stat-card" data-accent="green"><div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stat-label">Available</div><div class="stat-value" id="s-avail-books">—</div></div>
+        <div class="stat-card" data-accent="blue"><div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="stat-label">Members</div><div class="stat-value" id="s-members">—</div></div>
+        <div class="stat-card" data-accent="amber"><div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14l-4-4 4-4"/><path d="M5 10h11a4 4 0 0 1 0 8h-1"/></svg></div><div class="stat-label">Active Borrows</div><div class="stat-value" id="s-borrows">—</div></div>
+        <div class="stat-card" data-accent="red"><div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="stat-label">Overdue</div><div class="stat-value" id="s-overdue">—</div></div>
+        <div class="stat-card" data-accent="green"><div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><div class="stat-label">Returned Today</div><div class="stat-value" id="s-today">—</div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-panel">
+          <div class="dash-panel-header">
+            <span class="dash-panel-title">Recent Transactions</span>
+            <button class="btn btn-ghost btn-sm" onclick="switchPage('borrows', document.querySelector('[data-page=borrows]'))">View All</button>
+          </div>
+          <div class="dash-panel-body" id="recentActivity">
+            <div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Loading…</div>
+          </div>
+        </div>
+        <div class="dash-panel">
+          <div class="dash-panel-header">
+            <span class="dash-panel-title">Overdue Books</span>
+            <button class="btn btn-ghost btn-sm" onclick="switchPage('overdue', document.querySelector('[data-page=overdue]'))">View All</button>
+          </div>
+          <div class="dash-panel-body" id="dashOverdue">
+            <div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Loading…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BOOKS PAGE ── -->
+    <div class="page" id="page-books">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Books</div>
+          <div class="section-subtitle">Manage library book inventory</div>
+        </div>
+        <button class="btn btn-primary" onclick="openBookModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Book
+        </button>
+      </div>
+      <div class="toolbar" style="margin-bottom:16px">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" id="bookSearch" placeholder="Search books…" oninput="filterBooksLocal()"/>
+        </div>
+        <select class="filter-select" id="bookCatFilter" onchange="filterBooksLocal()">
+          <option value="">All Categories</option>
+          <option>FICTION</option><option>NON_FICTION</option><option>SCIENCE</option>
+          <option>TECHNOLOGY</option><option>HISTORY</option><option>BIOGRAPHY</option>
+          <option>REFERENCE</option><option>OTHER</option>
+        </select>
+        <select class="filter-select" id="bookAvailFilter" onchange="filterBooksLocal()">
+          <option value="">All Status</option>
+          <option value="available">Available</option>
+          <option value="unavailable">Unavailable</option>
+        </select>
+      </div>
+      <div class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>#</th><th>Title</th><th>Author</th><th>Category</th>
+              <th>Copies</th><th>Available</th><th>Status</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="bookTbody">
+              <tr><td colspan="8"><div class="empty-state">Loading…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MEMBERS PAGE ── -->
+    <div class="page" id="page-members">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Members</div>
+          <div class="section-subtitle">Register and manage library members</div>
+        </div>
+        <button class="btn btn-primary" onclick="openMemberModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Member
+        </button>
+      </div>
+      <div class="toolbar" style="margin-bottom:16px">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" id="memberSearch" placeholder="Search members…" oninput="filterMembersLocal()"/>
+        </div>
+        <select class="filter-select" id="memberTypeFilter" onchange="filterMembersLocal()">
+          <option value="">All Types</option>
+          <option>STUDENT</option><option>FACULTY</option><option>STAFF</option><option>GUEST</option>
+        </select>
+      </div>
+      <div class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>#</th><th>Name</th><th>Email</th><th>Phone</th>
+              <th>Type</th><th>Status</th><th>Since</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="memberTbody">
+              <tr><td colspan="8"><div class="empty-state">Loading…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BORROWS PAGE ── -->
+    <div class="page" id="page-borrows">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Borrow Records</div>
+          <div class="section-subtitle">All borrowing and returning transactions</div>
+        </div>
+        <button class="btn btn-primary" onclick="openBorrowModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Borrow
+        </button>
+      </div>
+      <div class="toolbar" style="margin-bottom:16px">
+        <select class="filter-select" id="borrowStatusFilter" onchange="loadBorrows()">
+          <option value="">All Status</option>
+          <option value="BORROWED">Borrowed</option>
+          <option value="RETURNED">Returned</option>
+          <option value="OVERDUE">Overdue</option>
+        </select>
+      </div>
+      <div class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>#</th><th>Member</th><th>Book</th>
+              <th>Borrowed</th><th>Due Date</th><th>Returned</th><th>Status</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="borrowTbody">
+              <tr><td colspan="8"><div class="empty-state">Loading…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── OVERDUE PAGE ── -->
+    <div class="page" id="page-overdue">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Overdue Books</div>
+          <div class="section-subtitle">Books past their due date</div>
+        </div>
+        <button class="btn btn-ghost" onclick="loadOverdue()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Refresh
+        </button>
+      </div>
+      <div class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>#</th><th>Member</th><th>Book</th>
+              <th>Borrowed</th><th>Due Date</th><th>Days Overdue</th><th>Action</th>
+            </tr></thead>
+            <tbody id="overdueTbody">
+              <tr><td colspan="7"><div class="empty-state">Loading…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ════════════════════════════════════
+     MODALS
+════════════════════════════════════ -->
+
+<!-- Book Modal -->
+<div class="modal-backdrop" id="modal-book">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="bookModalTitle">Add Book</h3>
+      <button class="modal-close" onclick="closeModal('book')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="bookId"/>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Title *</label>
+          <input class="form-control" id="fBookTitle" placeholder="e.g. Introduction to Django"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Author *</label>
+          <input class="form-control" id="fBookAuthor" placeholder="e.g. John Smith"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">ISBN</label>
+          <input class="form-control" id="fBookIsbn" placeholder="Optional"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-control" id="fBookCat">
+            <option value="FICTION">Fiction</option>
+            <option value="NON_FICTION">Non-Fiction</option>
+            <option value="SCIENCE">Science</option>
+            <option value="TECHNOLOGY" selected>Technology</option>
+            <option value="HISTORY">History</option>
+            <option value="BIOGRAPHY">Biography</option>
+            <option value="REFERENCE">Reference</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Total Copies</label>
+        <input class="form-control" id="fBookCopies" type="number" min="1" value="1"/>
+        <div class="form-hint">Available copies will be set equal to total copies for new books.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" id="fBookDesc" placeholder="Optional short description…"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="closeModal('book')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveBook()">Save Book</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Member Modal -->
+<div class="modal-backdrop" id="modal-member">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="memberModalTitle">Register Member</h3>
+      <button class="modal-close" onclick="closeModal('member')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="memberId"/>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name *</label>
+          <input class="form-control" id="fMemberFirst" placeholder="First name"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name *</label>
+          <input class="form-control" id="fMemberLast" placeholder="Last name"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email *</label>
+        <input class="form-control" id="fMemberEmail" type="email" placeholder="student@university.edu"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-control" id="fMemberPhone" placeholder="+63 9XX XXX XXXX"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Membership Type</label>
+          <select class="form-control" id="fMemberType">
+            <option value="STUDENT" selected>Student</option>
+            <option value="FACULTY">Faculty</option>
+            <option value="STAFF">Staff</option>
+            <option value="GUEST">Guest</option>
+          </select>
+        </div>
+      </div>
+      <div id="memberStatusGroup" class="form-group" style="display:none">
+        <label class="form-label">Status</label>
+        <select class="form-control" id="fMemberStatus">
+          <option value="ACTIVE">Active</option>
+          <option value="INACTIVE">Inactive</option>
+          <option value="SUSPENDED">Suspended</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Address</label>
+        <textarea class="form-control" id="fMemberAddr" rows="2" placeholder="Optional address…"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="closeModal('member')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveMember()">Save Member</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Borrow Modal -->
+<div class="modal-backdrop" id="modal-borrow">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>New Borrow Transaction</h3>
+      <button class="modal-close" onclick="closeModal('borrow')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Member *</label>
+        <select class="form-control" id="fBorrowMember">
+          <option value="">Select a member…</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Book *</label>
+        <select class="form-control" id="fBorrowBook">
+          <option value="">Select an available book…</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Due Date *</label>
+        <input class="form-control" id="fBorrowDue" type="datetime-local"/>
+        <div class="form-hint">Default is 14 days from today.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-control" id="fBorrowNotes" rows="2" placeholder="Optional notes…"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="closeModal('borrow')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveBorrow()">Confirm Borrow</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-backdrop" id="modal-confirm">
+  <div class="confirm-box">
+    <h4 id="confirmTitle">Are you sure?</h4>
+    <p id="confirmText">This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" onclick="closeModal('confirm')">Cancel</button>
+      <button class="btn btn-danger" id="confirmOkBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"><div class="toast-dot"></div><span id="toastMsg">Done!</span></div>
+
+<!-- ════════════════════════════════════
+     APP.JS — inline
+════════════════════════════════════ -->
+<script>
+// ─── Config ─────────────────────────────────────────────────────────────────
+const API = 'http://127.0.0.1:8000/api';
+
+// ─── Auth Guard ──────────────────────────────────────────────────────────────
+(function(){
+  if(!localStorage.getItem('access_token')){
+    window.location.href='login.html'; return;
+  }
+  const u = localStorage.getItem('lms_user') || 'Admin';
+  document.getElementById('sbUsername').textContent = u;
+  document.getElementById('sbAvatar').textContent   = u[0].toUpperCase();
+})();
+
+// ─── Clock ───────────────────────────────────────────────────────────────────
+function updateClock(){
+  const now = new Date();
+  document.getElementById('topbarClock').textContent =
+    now.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'}) +
+    '  ' + now.toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'});
+}
+updateClock(); setInterval(updateClock, 30000);
+
+// ─── JWT apiFetch ─────────────────────────────────────────────────────────────
+async function apiFetch(endpoint, opts={}){
+  const token = localStorage.getItem('access_token');
+  const headers = {
+    'Content-Type':'application/json',
+    ...(token?{'Authorization':`Bearer ${token}`}:{}),
+    ...(opts.headers||{}),
+  };
+  let res = await fetch(`${API}${endpoint}`,{...opts,headers});
+  if(res.status===401){
+    const ok = await refreshToken();
+    if(ok){
+      headers['Authorization']=`Bearer ${localStorage.getItem('access_token')}`;
+      res = await fetch(`${API}${endpoint}`,{...opts,headers});
+    } else { logout(); throw new Error('Session expired'); }
+  }
+  return res;
+}
+async function refreshToken(){
+  const r = localStorage.getItem('refresh_token');
+  if(!r) return false;
+  try{
+    const res = await fetch(`${API.replace('/api','')}/api/token/refresh/`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({refresh:r}),
+    });
+    if(!res.ok) return false;
+    localStorage.setItem('access_token',(await res.json()).access);
+    return true;
+  }catch{return false;}
+}
+function logout(){
+  ['access_token','refresh_token','lms_user'].forEach(k=>localStorage.removeItem(k));
+  window.location.href='login.html';
+}
+
+// ─── Toast ────────────────────────────────────────────────────────────────────
+let _toastTimer;
+function toast(msg,type='success'){
+  const el=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  el.className=''; void el.offsetWidth;
+  el.classList.add('show',type);
+  clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>el.classList.remove('show'),3200);
+}
+
+// ─── Modal helpers ────────────────────────────────────────────────────────────
+function openModal(id){ document.getElementById(`modal-${id}`).classList.add('open'); }
+function closeModal(id){ document.getElementById(`modal-${id}`).classList.remove('open'); }
+// Close on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(el=>{
+  el.addEventListener('click',e=>{ if(e.target===el) el.classList.remove('open'); });
+});
+
+// ─── Confirm helper ───────────────────────────────────────────────────────────
+function confirm2(title,text,onOk){
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmText').textContent  = text;
+  const btn = document.getElementById('confirmOkBtn');
+  const newBtn = btn.cloneNode(true); // remove old listeners
+  btn.parentNode.replaceChild(newBtn,btn);
+  newBtn.addEventListener('click',()=>{ closeModal('confirm'); onOk(); });
+  openModal('confirm');
+}
+
+// ─── Page switching ───────────────────────────────────────────────────────────
+const pageLoaders = {
+  dashboard: loadDashboard,
+  books:     loadBooks,
+  members:   loadMembers,
+  borrows:   loadBorrows,
+  overdue:   loadOverdue,
+};
+const pageTitles = {
+  dashboard: ['Dashboard','Welcome back'],
+  books:     ['Books','Manage inventory'],
+  members:   ['Members','Registered members'],
+  borrows:   ['Transactions','Borrow & return records'],
+  overdue:   ['Overdue','Books past due date'],
+};
+function switchPage(name, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById(`page-${name}`).classList.add('active');
+  if(el) el.classList.add('active');
+  const [title,sub] = pageTitles[name]||[name,''];
+  document.getElementById('topbarTitle').textContent = title;
+  document.getElementById('topbarSub').textContent   = sub;
+  if(pageLoaders[name]) pageLoaders[name]();
+}
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtDate(iso){
+  if(!iso) return '—';
+  return new Date(iso).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
+}
+function fmtDateShort(iso){
+  if(!iso) return '—';
+  return new Date(iso).toLocaleDateString('en-PH',{month:'short',day:'numeric'});
+}
+function daysAgo(iso){
+  return Math.floor((Date.now()-new Date(iso))/86400000);
+}
+function empty(msg='No data found.'){
+  return `<tr><td colspan="99"><div class="empty-state">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    ${msg}
+  </div></td></tr>`;
+}
+
+// ════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════
+async function loadDashboard(){
+  try{
+    const res  = await apiFetch('/stats/');
+    const d    = await res.json();
+    document.getElementById('s-total-books').textContent = d.total_books;
+    document.getElementById('s-avail-books').textContent  = d.available_books;
+    document.getElementById('s-members').textContent      = d.total_members;
+    document.getElementById('s-borrows').textContent      = d.active_borrows;
+    document.getElementById('s-overdue').textContent      = d.overdue_borrows;
+    document.getElementById('s-today').textContent        = d.returned_today;
+
+    // Update overdue badge
+    const badge = document.getElementById('overdueBadge');
+    if(d.overdue_borrows>0){ badge.textContent=d.overdue_borrows; badge.classList.add('show'); }
+    else badge.classList.remove('show');
+  }catch(e){ toast('Failed to load stats','error'); }
+
+  // Recent activity
+  try{
+    const res = await apiFetch('/borrows/?ordering=-borrow_date');
+    const d   = await res.json();
+    const records = (d.results??d).slice(0,8);
+    const el  = document.getElementById('recentActivity');
+    if(!records.length){ el.innerHTML='<div class="empty-state">No transactions yet.</div>'; return; }
+    el.innerHTML = records.map(r=>`
+      <div class="activity-item">
+        <div class="activity-dot" style="background:${r.status==='RETURNED'?'var(--green)':r.status==='OVERDUE'?'var(--red)':'var(--amber)'}"></div>
+        <div class="activity-text">
+          <b>${esc(r.member_detail?.full_name||'?')}</b> borrowed <b>${esc(r.book_detail?.title||'?')}</b>
+          <small>${r.status} · Due ${fmtDateShort(r.due_date)}</small>
+        </div>
+        <div class="activity-time">${fmtDateShort(r.borrow_date)}</div>
+      </div>`).join('');
+  }catch{}
+
+  // Overdue panel
+  try{
+    const res = await apiFetch('/borrows/overdue/');
+    const d   = await res.json();
+    const records = (d.results??d).slice(0,5);
+    const el  = document.getElementById('dashOverdue');
+    if(!records.length){ el.innerHTML='<div class="empty-state" style="color:var(--green)">🎉 No overdue books!</div>'; return; }
+    el.innerHTML = records.map(r=>`
+      <div class="activity-item">
+        <div class="activity-dot" style="background:var(--red)"></div>
+        <div class="activity-text">
+          <b>${esc(r.book_detail?.title||'?')}</b>
+          <small>${esc(r.member_detail?.full_name||'?')} · ${daysAgo(r.due_date)} days overdue</small>
+        </div>
+        <button class="btn btn-success btn-sm" onclick="returnBook(${r.id})">Return</button>
+      </div>`).join('');
+  }catch{}
+}
+
+// ════════════════════════════════════
+// BOOKS CRUD
+// ════════════════════════════════════
+let _books = [];
+
+async function loadBooks(){
+  document.getElementById('bookTbody').innerHTML = '<tr><td colspan="8"><div class="empty-state">Loading…</div></td></tr>';
+  try{
+    const res = await apiFetch('/books/');
+    const d   = await res.json();
+    _books    = d.results??d;
+    renderBooks(_books);
+  }catch{ toast('Failed to load books','error'); }
+}
+
+function renderBooks(list){
+  const tb = document.getElementById('bookTbody');
+  if(!list.length){ tb.innerHTML=empty('No books found. Click Add Book to get started.'); return; }
+  tb.innerHTML = list.map((b,i)=>`
+    <tr>
+      <td class="muted">${i+1}</td>
+      <td><b>${esc(b.title)}</b></td>
+      <td>${esc(b.author)}</td>
+      <td><span style="font-size:.78rem;color:var(--muted)">${esc(b.category)}</span></td>
+      <td>${b.total_copies}</td>
+      <td>${b.available_copies}</td>
+      <td><span class="badge ${b.is_available?'badge-avail':'badge-unavail'}">${b.is_available?'Available':'Out of stock'}</span></td>
+      <td><div class="actions-cell">
+        <button class="btn btn-warn btn-sm" onclick="editBook(${b.id})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-danger btn-sm" onclick="deleteBook(${b.id},'${esc(b.title)}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          Delete
+        </button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function filterBooksLocal(){
+  const q    = document.getElementById('bookSearch').value.toLowerCase();
+  const cat  = document.getElementById('bookCatFilter').value;
+  const avail= document.getElementById('bookAvailFilter').value;
+  renderBooks(_books.filter(b=>{
+    const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || (b.isbn||'').toLowerCase().includes(q);
+    const matchC = !cat  || b.category===cat;
+    const matchA = !avail||(avail==='available'?b.available_copies>0:b.available_copies===0);
+    return matchQ && matchC && matchA;
+  }));
+}
+
+function openBookModal(reset=true){
+  if(reset){
+    document.getElementById('bookId').value='';
+    document.getElementById('bookModalTitle').textContent='Add Book';
+    ['fBookTitle','fBookAuthor','fBookIsbn','fBookDesc'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('fBookCopies').value=1;
+    document.getElementById('fBookCat').value='TECHNOLOGY';
+  }
+  openModal('book');
+}
+
+function editBook(id){
+  const b = _books.find(x=>x.id===id); if(!b) return;
+  document.getElementById('bookId').value           = b.id;
+  document.getElementById('bookModalTitle').textContent = 'Edit Book';
+  document.getElementById('fBookTitle').value       = b.title;
+  document.getElementById('fBookAuthor').value      = b.author;
+  document.getElementById('fBookIsbn').value        = b.isbn||'';
+  document.getElementById('fBookCat').value         = b.category;
+  document.getElementById('fBookCopies').value      = b.total_copies;
+  document.getElementById('fBookDesc').value        = b.description||'';
+  openBookModal(false);
+}
+
+async function saveBook(){
+  const id     = document.getElementById('bookId').value;
+  const title  = document.getElementById('fBookTitle').value.trim();
+  const author = document.getElementById('fBookAuthor').value.trim();
+  if(!title||!author){ toast('Title and author are required.','error'); return; }
+
+  const old    = _books.find(x=>x.id==id);
+  const copies = parseInt(document.getElementById('fBookCopies').value)||1;
+  const diff   = id ? copies - (old?.total_copies||0) : 0;
+
+  const payload = {
+    title, author,
+    isbn:             document.getElementById('fBookIsbn').value.trim()||null,
+    category:         document.getElementById('fBookCat').value,
+    total_copies:     copies,
+    available_copies: id ? Math.max(0,(old?.available_copies||0)+diff) : copies,
+    description:      document.getElementById('fBookDesc').value.trim()||null,
+  };
+  try{
+    const res = await apiFetch(id?`/books/${id}/`:'/books/',{
+      method:id?'PUT':'POST', body:JSON.stringify(payload),
+    });
+    if(res.ok){ toast(id?'Book updated!':'Book added!'); closeModal('book'); loadBooks(); loadDashboard(); }
+    else { const e=await res.json(); toast(JSON.stringify(e),'error'); }
+  }catch{ toast('Error saving book.','error'); }
+}
+
+async function deleteBook(id,title){
+  confirm2('Delete Book',`Are you sure you want to delete "${title}"? This cannot be undone.`,async()=>{
+    const res = await apiFetch(`/books/${id}/`,{method:'DELETE'});
+    if(res.status===204){ toast('Book deleted.'); loadBooks(); loadDashboard(); }
+    else toast('Failed to delete.','error');
+  });
+}
+
+// ════════════════════════════════════
+// MEMBERS CRUD
+// ════════════════════════════════════
+let _members = [];
+
+async function loadMembers(){
+  document.getElementById('memberTbody').innerHTML='<tr><td colspan="8"><div class="empty-state">Loading…</div></td></tr>';
+  try{
+    const res = await apiFetch('/members/');
+    const d   = await res.json();
+    _members  = d.results??d;
+    renderMembers(_members);
+  }catch{ toast('Failed to load members','error'); }
+}
+
+function renderMembers(list){
+  const tb = document.getElementById('memberTbody');
+  if(!list.length){ tb.innerHTML=empty('No members registered yet.'); return; }
+  tb.innerHTML = list.map((m,i)=>`
+    <tr>
+      <td class="muted">${i+1}</td>
+      <td><b>${esc(m.full_name)}</b></td>
+      <td class="muted">${esc(m.email)}</td>
+      <td class="muted">${m.phone||'—'}</td>
+      <td><span class="badge badge-${m.membership_type.toLowerCase()}">${m.membership_type}</span></td>
+      <td><span class="badge badge-${m.membership_status.toLowerCase()}">${m.membership_status}</span></td>
+      <td class="muted">${fmtDate(m.registration_date)}</td>
+      <td><div class="actions-cell">
+        <button class="btn btn-warn btn-sm" onclick="editMember(${m.id})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-danger btn-sm" onclick="deleteMember(${m.id},'${esc(m.full_name)}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          Delete
+        </button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function filterMembersLocal(){
+  const q    = document.getElementById('memberSearch').value.toLowerCase();
+  const type = document.getElementById('memberTypeFilter').value;
+  renderMembers(_members.filter(m=>{
+    const matchQ = !q || m.full_name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q);
+    const matchT = !type || m.membership_type===type;
+    return matchQ && matchT;
+  }));
+}
+
+function openMemberModal(reset=true){
+  if(reset){
+    document.getElementById('memberId').value='';
+    document.getElementById('memberModalTitle').textContent='Register Member';
+    ['fMemberFirst','fMemberLast','fMemberEmail','fMemberPhone','fMemberAddr'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('fMemberType').value='STUDENT';
+    document.getElementById('memberStatusGroup').style.display='none';
+  }
+  openModal('member');
+}
+
+function editMember(id){
+  const m = _members.find(x=>x.id===id); if(!m) return;
+  document.getElementById('memberId').value              = m.id;
+  document.getElementById('memberModalTitle').textContent = 'Edit Member';
+  document.getElementById('fMemberFirst').value          = m.first_name;
+  document.getElementById('fMemberLast').value           = m.last_name;
+  document.getElementById('fMemberEmail').value          = m.email;
+  document.getElementById('fMemberPhone').value          = m.phone||'';
+  document.getElementById('fMemberType').value           = m.membership_type;
+  document.getElementById('fMemberAddr').value           = m.address||'';
+  document.getElementById('memberStatusGroup').style.display = 'block';
+  document.getElementById('fMemberStatus').value         = m.membership_status;
+  openMemberModal(false);
+}
+
+async function saveMember(){
+  const id    = document.getElementById('memberId').value;
+  const first = document.getElementById('fMemberFirst').value.trim();
+  const last  = document.getElementById('fMemberLast').value.trim();
+  const email = document.getElementById('fMemberEmail').value.trim();
+  if(!first||!last||!email){ toast('Name and email are required.','error'); return; }
+
+  const payload = {
+    first_name: first, last_name: last, email,
+    phone:            document.getElementById('fMemberPhone').value.trim()||null,
+    membership_type:  document.getElementById('fMemberType').value,
+    address:          document.getElementById('fMemberAddr').value.trim()||null,
+  };
+  if(id) payload.membership_status = document.getElementById('fMemberStatus').value;
+
+  try{
+    const res = await apiFetch(id?`/members/${id}/`:'/members/',{
+      method:id?'PUT':'POST', body:JSON.stringify(payload),
+    });
+    if(res.ok){ toast(id?'Member updated!':'Member registered!'); closeModal('member'); loadMembers(); loadDashboard(); }
+    else { const e=await res.json(); toast(JSON.stringify(e),'error'); }
+  }catch{ toast('Error saving member.','error'); }
+}
+
+async function deleteMember(id,name){
+  confirm2('Remove Member',`Remove "${name}" from the system? All their borrow records will also be deleted.`,async()=>{
+    const res = await apiFetch(`/members/${id}/`,{method:'DELETE'});
+    if(res.status===204){ toast('Member removed.'); loadMembers(); loadDashboard(); }
+    else toast('Failed to delete.','error');
+  });
+}
+
+// ════════════════════════════════════
+// BORROW TRANSACTIONS
+// ════════════════════════════════════
+async function loadBorrows(){
+  document.getElementById('borrowTbody').innerHTML='<tr><td colspan="8"><div class="empty-state">Loading…</div></td></tr>';
+  const status = document.getElementById('borrowStatusFilter')?.value||'';
+  try{
+    const res = await apiFetch(`/borrows/${status?`?status=${status}`:''}`);
+    const d   = await res.json();
+    const list= d.results??d;
+    const tb  = document.getElementById('borrowTbody');
+    if(!list.length){ tb.innerHTML=empty('No transactions found.'); return; }
+    tb.innerHTML = list.map((r,i)=>`
+      <tr>
+        <td class="muted">${i+1}</td>
+        <td><b>${esc(r.member_detail?.full_name||'—')}</b></td>
+        <td>${esc(r.book_detail?.title||'—')}</td>
+        <td class="muted">${fmtDate(r.borrow_date)}</td>
+        <td class="muted">${fmtDate(r.due_date)}</td>
+        <td class="muted">${fmtDate(r.return_date)}</td>
+        <td><span class="badge badge-${r.status.toLowerCase()}">${r.status}</span></td>
+        <td><div class="actions-cell">
+          ${r.status!=='RETURNED'?`
+          <button class="btn btn-success btn-sm" onclick="returnBook(${r.id})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            Return
+          </button>`:'<span style="font-size:.75rem;color:var(--muted)">Completed</span>'}
+        </div></td>
+      </tr>`).join('');
+  }catch{ toast('Failed to load transactions','error'); }
+}
+
+async function loadOverdue(){
+  document.getElementById('overdueTbody').innerHTML='<tr><td colspan="7"><div class="empty-state">Loading…</div></td></tr>';
+  try{
+    const res = await apiFetch('/borrows/overdue/');
+    const d   = await res.json();
+    const list= d.results??d;
+    const tb  = document.getElementById('overdueTbody');
+    if(!list.length){ tb.innerHTML='<tr><td colspan="7"><div class="empty-state" style="color:var(--green)">🎉 No overdue books right now!</div></td></tr>'; return; }
+    tb.innerHTML = list.map((r,i)=>{
+      const days = daysAgo(r.due_date);
+      return `<tr>
+        <td class="muted">${i+1}</td>
+        <td><b>${esc(r.member_detail?.full_name||'—')}</b></td>
+        <td>${esc(r.book_detail?.title||'—')}</td>
+        <td class="muted">${fmtDate(r.borrow_date)}</td>
+        <td class="muted">${fmtDate(r.due_date)}</td>
+        <td><span style="color:var(--red);font-weight:600">${days} day${days!==1?'s':''}</span></td>
+        <td>
+          <button class="btn btn-success btn-sm" onclick="returnBook(${r.id})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            Return Now
+          </button>
+        </td>
+      </tr>`;
+    }).join('');
+  }catch{ toast('Failed to load overdue','error'); }
+}
+
+async function returnBook(borrowId){
+  confirm2('Return Book','Confirm return of this book?',async()=>{
+    try{
+      const res = await apiFetch(`/borrows/${borrowId}/return/`,{
+        method:'POST', body:JSON.stringify({notes:'Returned via dashboard'}),
+      });
+      if(res.ok){
+        toast('Book returned successfully! ✓','success');
+        loadBorrows(); loadOverdue(); loadDashboard(); loadBooks();
+      } else toast('Return failed.','error');
+    }catch{ toast('Error.','error'); }
+  });
+}
+
+async function openBorrowModal(){
+  // Reset fields
+  document.getElementById('fBorrowMember').innerHTML = '<option value="">Loading…</option>';
+  document.getElementById('fBorrowBook').innerHTML   = '<option value="">Loading…</option>';
+  document.getElementById('fBorrowNotes').value      = '';
+  const due = new Date(Date.now()+14*86400000);
+  due.setMinutes(due.getMinutes()-due.getTimezoneOffset());
+  document.getElementById('fBorrowDue').value = due.toISOString().slice(0,16);
+  openModal('borrow');
+
+  // Load dropdowns
+  try{
+    const [mRes,bRes] = await Promise.all([apiFetch('/members/'),apiFetch('/books/available/')]);
+    const members = (await mRes.json()); const mList = members.results??members;
+    const books   = (await bRes.json()); const bList = books.results??books;
+
+    document.getElementById('fBorrowMember').innerHTML =
+      '<option value="">Select a member…</option>' +
+      mList.map(m=>`<option value="${m.id}">${esc(m.full_name)} · ${m.membership_type}</option>`).join('');
+
+    document.getElementById('fBorrowBook').innerHTML =
+      '<option value="">Select an available book…</option>' +
+      bList.map(b=>`<option value="${b.id}">${esc(b.title)} — ${esc(b.author)} (${b.available_copies} left)</option>`).join('');
+  }catch{ toast('Failed to load dropdowns','error'); }
+}
+
+async function saveBorrow(){
+  const memberId = document.getElementById('fBorrowMember').value;
+  const bookId   = document.getElementById('fBorrowBook').value;
+  const due      = document.getElementById('fBorrowDue').value;
+  if(!memberId||!bookId||!due){ toast('Please fill all required fields.','error'); return; }
+
+  try{
+    const res = await apiFetch('/borrows/',{
+      method:'POST',
+      body:JSON.stringify({
+        member: parseInt(memberId),
+        book:   parseInt(bookId),
+        due_date: new Date(due).toISOString(),
+        notes: document.getElementById('fBorrowNotes').value.trim()||null,
+      }),
+    });
+    if(res.ok){ toast('Book borrowed successfully!'); closeModal('borrow'); loadBorrows(); loadBooks(); loadDashboard(); }
+    else { const e=await res.json(); toast(JSON.stringify(e),'error'); }
+  }catch{ toast('Error creating transaction.','error'); }
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+loadDashboard();
+</script>
+</body>
+</html>
